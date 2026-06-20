@@ -1,0 +1,96 @@
+{
+  "permissions": {},
+  "users": [
+    {
+      "id": 1,
+      "username": "admin",
+      "password": "admin123",
+      "ime": "Mirko",
+      "prezime": "Dabarcic",
+      "roles": [
+        "ROLE_ADMIN"
+      ]
+    },
+    {
+      "id": 2,
+      "username": "user1",
+      "password": "user123",
+      "ime": "Ana",
+      "prezime": "Anić",
+      "roles": [
+        "ROLE_USER"
+      ]
+    }
+  ],
+  "projekti": [
+    {
+      "id": 1,
+      "naziv": "Web Portal",
+      "opis": "Razvoj korporativnog web portala",
+      "rokRealizacije": "2026-08-01"
+    },
+    {
+      "id": 2,
+      "naziv": "Mobilna Aplikacija",
+      "opis": "Razvoj mobilne aplikacije za praćenje zadataka",
+      "rokRealizacije": "2026-09-15"
+    },
+    {
+      "id": 3,
+      "naziv": "API Integracija",
+      "opis": "Integracija sa eksternim servisima",
+      "rokRealizacije": "2026-07-10"
+    }
+  ],
+  "zadaci": [
+    {
+      "id": 1,
+      "projektId": 1,
+      "opis": "Dizajn početne stranice",
+      "status": 0,
+      "prioritet": 2
+    },
+    {
+      "id": 2,
+      "projektId": 1,
+      "opis": "Implementacija login forme",
+      "status": 1,
+      "prioritet": 2
+    },
+    {
+      "id": 3,
+      "projektId": 1,
+      "opis": "Testiranje korisničkog interfejsa",
+      "status": 0,
+      "prioritet": 1
+    },
+    {
+      "id": 4,
+      "projektId": 2,
+      "opis": "Postavljanje projekta",
+      "status": 2,
+      "prioritet": 2
+    },
+    {
+      "id": 5,
+      "projektId": 2,
+      "opis": "Integracija sa backend-om",
+      "status": 1,
+      "prioritet": 1
+    },
+    {
+      "id": 6,
+      "projektId": 3,
+      "opis": "Analiza API dokumentacije",
+      "status": 2,
+      "prioritet": 0
+    },
+    {
+      "id": 7,
+      "projektId": 3,
+      "opis": "Implementacija REST klijenta",
+      "status": 0,
+      "prioritet": 2
+    }
+  ]
+}

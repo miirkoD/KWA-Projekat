@@ -1,0 +1,28 @@
+<mat-toolbar color="primary">
+  <span>Upravljanje projektima</span>
+  <span class="spacer"></span>
+  <button mat-button (click)="odjavi()">Odjavi se</button>
+</mat-toolbar>
+
+<div class="sadrzaj">
+  <h2>Projekti</h2>
+
+  <div class="projekti-grid">
+    @for (projekat of projekti(); track projekat.id) {
+      <mat-card class="projekat-card">
+        <mat-card-header>
+          <mat-card-title>{{ projekat.naziv }}</mat-card-title>
+        </mat-card-header>
+        <mat-card-content>
+          <p>{{ projekat.opis }}</p>
+          <p><strong>Rok:</strong> {{ projekat.rokRealizacije }}</p>
+        </mat-card-content>
+        <mat-card-actions>
+          <button mat-raised-button color="primary" (click)="otvoriDetalje(projekat.id)">
+            Detalji
+          </button>
+        </mat-card-actions>
+      </mat-card>
+    }
+  </div>
+</div>

@@ -1,0 +1,42 @@
+<mat-toolbar color="primary">
+  <button mat-button (click)="nazad()">←</button>
+  <span>{{ jeIzmena() ? 'Izmena zadatka' : 'Novi zadatak' }}</span>
+</mat-toolbar>
+
+<div class="sadrzaj">
+  <mat-card class="forma-card">
+    <mat-card-content>
+
+      <mat-form-field appearance="outline" class="full-width">
+        <mat-label>Opis zadatka</mat-label>
+        <textarea matInput [ngModel]="opis()" (ngModelChange)="opis.set($event)" rows="3" placeholder="Unesite opis zadatka"></textarea>
+      </mat-form-field>
+
+      <mat-form-field appearance="outline" class="full-width">
+        <mat-label>Status</mat-label>
+        <mat-select [ngModel]="status()" (ngModelChange)="status.set($event)">
+          @for (opcija of statusOpcije; track opcija.vrednost) {
+            <mat-option [value]="opcija.vrednost">{{ opcija.labela }}</mat-option>
+          }
+        </mat-select>
+      </mat-form-field>
+
+      <mat-form-field appearance="outline" class="full-width">
+        <mat-label>Prioritet</mat-label>
+        <mat-select [ngModel]="prioritet()" (ngModelChange)="prioritet.set($event)">
+          @for (opcija of prioritetOpcije; track opcija.vrednost) {
+            <mat-option [value]="opcija.vrednost">{{ opcija.labela }}</mat-option>
+          }
+        </mat-select>
+      </mat-form-field>
+
+    </mat-card-content>
+
+    <mat-card-actions>
+      <button mat-raised-button color="primary" (click)="sacuvaj()">
+        {{ jeIzmena() ? 'Sačuvaj izmene' : 'Dodaj zadatak' }}
+      </button>
+      <button mat-button (click)="nazad()">Odustani</button>
+    </mat-card-actions>
+  </mat-card>
+</div>

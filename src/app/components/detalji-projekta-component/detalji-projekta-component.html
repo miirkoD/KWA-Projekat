@@ -1,0 +1,67 @@
+<mat-toolbar color="primary">
+  <button mat-icon-button (click)="nazad()">←</button>
+  <span>{{ projekat()?.naziv }}</span>
+  <span class="spacer"></span>
+  <button mat-raised-button (click)="noviZadatak()">+ Novi zadatak</button>
+</mat-toolbar>
+
+<div class="sadrzaj">
+  @if (projekat()) {
+    <mat-card class="info-card">
+      <mat-card-content>
+        <p>{{ projekat()?.opis }}</p>
+        <p><strong>Rok realizacije:</strong> {{ projekat()?.rokRealizacije }}</p>
+      </mat-card-content>
+    </mat-card>
+  }
+
+  <div class="filteri">
+    <mat-form-field appearance="outline">
+      <mat-label>Filter po statusu</mat-label>
+      <mat-select [ngModel]="filterStatus()" (ngModelChange)="filterStatus.set($event)">
+        <mat-option value="">Svi</mat-option>
+        <mat-option [value]="0">Novo</mat-option>
+        <mat-option [value]="1">U toku</mat-option>
+        <mat-option [value]="2">Završeno</mat-option>
+      </mat-select>
+    </mat-form-field>
+
+    <mat-form-field appearance="outline">
+      <mat-label>Filter po prioritetu</mat-label>
+      <mat-select [ngModel]="filterPrioritet()" (ngModelChange)="filterPrioritet.set($event)">
+        <mat-option value="">Svi</mat-option>
+        <mat-option [value]="0">Nizak</mat-option>
+        <mat-option [value]="1">Srednji</mat-option>
+        <mat-option [value]="2">Visok</mat-option>
+      </mat-select>
+    </mat-form-field>
+  </div>
+
+  <table mat-table [dataSource]="filtriraniZadaci()" class="tabela">
+    <ng-container matColumnDef="opis">
+      <th mat-header-cell *matHeaderCellDef>Opis</th>
+      <td mat-cell *matCellDef="let z">{{ z.opis }}</td>
+    </ng-container>
+
+    <ng-container matColumnDef="status">
+      <th mat-header-cell *matHeaderCellDef>Status</th>
+      <td mat-cell *matCellDef="let z">{{ statusLabele[z.status] }}</td>
+    </ng-container>
+
+    <ng-container matColumnDef="prioritet">
+      <th mat-header-cell *matHeaderCellDef>Prioritet</th>
+      <td mat-cell *matCellDef="let z">{{ prioritetLabele[z.prioritet] }}</td>
+    </ng-container>
+
+    <ng-container matColumnDef="akcije">
+      <th mat-header-cell *matHeaderCellDef>Akcije</th>
+      <td mat-cell *matCellDef="let z">
+        <button mat-button color="primary" (click)="izmeniZadatak(z.id)">Izmeni</button>
+        <button mat-button color="warn" (click)="obrisiZadatak(z.id)">Obriši</button>
+      </td>
+    </ng-container>
+
+    <tr mat-header-row *matHeaderRowDef="kolone"></tr>
+    <tr mat-row *matRowDef="let row; columns: kolone;"></tr>
+  </table>
+</div>

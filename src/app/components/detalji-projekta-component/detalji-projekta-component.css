@@ -1,0 +1,21 @@
+.spacer {
+  flex: 1 1 auto;
+}
+
+.sadrzaj {
+  padding: 24px;
+}
+
+.info-card {
+  margin-bottom: 24px;
+}
+
+.filteri {
+  display: flex;
+  gap: 16px;
+  margin-bottom: 16px;
+}
+
+.tabela {
+  width: 100%;
+}
